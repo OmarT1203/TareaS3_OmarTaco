@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OtacoT2.Vistas.vInicio"
+             Title="Sistema de Calificaciones"
+             BackgroundColor="Black">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            
+            <Label Text="SISTEMA DE CALIFICACIONES"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="LightGreen" />
+
+            <Label x:Name="lblBienvenida"
+                   Text="Bienvenido"
+                   FontSize="18"
+                   FontAttributes="Italic"
+                   HorizontalOptions="Center"
+                   TextColor="LightYellow" />
+
+
+
+            <Frame BackgroundColor="Aquamarine"
+                   BorderColor="White"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   Padding="15">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="PARCIAL 1"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="Red" />
+
+                   
+                    <Picker x:Name="pickerEstudiante"
+                            Title="Seleccione un estudiante"
+                            TitleColor="Gray"
+                            TextColor="Black"
+                            BackgroundColor="White"
+                            HeightRequest="45"
+                            SelectedIndexChanged="OnEstudianteSeleccionado">
+                        <Picker.Items>
+                            <x:String>Omar Taco</x:String>
+                            <x:String>Jahir Medina</x:String>
+                            <x:String>Sebastian Gudiño</x:String>
+                            <x:String>Segundo Illicachi</x:String>
+                            <x:String>Eduardo Puga</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    
+                    <Label x:Name="lblEstudianteSeleccionado"
+                           Text="Ningún estudiante seleccionado"
+                           TextColor="Blue"
+                           FontAttributes="Italic"
+                           FontSize="14" />
+
+
+                    <Entry x:Name="seguimiento1"
+                           Placeholder="Nota Seguimiento (0 - 10)"
+                           PlaceholderColor="Gray"
+                           Keyboard="Numeric"
+                           BackgroundColor="White"
+                           TextColor="Black"
+                           HeightRequest="45" />
+
+                    <Entry x:Name="examen1"
+                           Placeholder="Nota Examen (0 - 10)"
+                           PlaceholderColor="Gray"
+                           Keyboard="Numeric"
+                           BackgroundColor="White"
+                           TextColor="Black"
+                           HeightRequest="45" />
+
+                    <Label x:Name="notaParcial1"
+                           Text="Nota PARCIAL 1: 0"
+                           FontAttributes="Bold"
+                           TextColor="Blue"
+                           FontSize="16" />
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Frame BackgroundColor="AntiqueWhite"
+                   BorderColor="White"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   Padding="15">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="PARCIAL 2"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="Red" />
+
+                    <Entry x:Name="seguimiento2"
+                           Placeholder="Nota Seguimiento 2 (0 - 10)"
+                           PlaceholderColor="Gray"
+                           Keyboard="Numeric"
+                           BackgroundColor="White"
+                           TextColor="Black"
+                           HeightRequest="45" />
+
+                    <Entry x:Name="examen2"
+                           Placeholder="Nota Examen 2 (0 - 10)"
+                           PlaceholderColor="Gray"
+                           Keyboard="Numeric"
+                           BackgroundColor="White"
+                           TextColor="Black"
+                           HeightRequest="45" />
+
+                    <Label x:Name="notaParcial2"
+                           Text="Nota PARCIAL 2: 0"
+                           FontAttributes="Bold"
+                           TextColor="Blue"
+                           FontSize="16" />
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Label Text="Seleccione la fecha:"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   TextColor="Pink" />
+            <DatePicker x:Name="fechaPicker"
+                        BackgroundColor="White"
+                        TextColor="Black"
+                        HeightRequest="45" />
+
+            
+            <Frame BackgroundColor="White"
+                   CornerRadius="15"
+                   Padding="10"
+                   HasShadow="True">
+                <Label x:Name="notaFinal"
+                       Text="NOTA FINAL: 0"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="Red" />
+            </Frame>
+
+           
+            <Button Text="CALCULAR NOTAS DEL ESTUDIANTE"
+                    BackgroundColor="BlueViolet"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="CalcularNotas_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
+
